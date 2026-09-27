@@ -21,13 +21,13 @@ type Project = {
   selected?: boolean
   links?: {
     label:
-      | 'Slides'
-      | 'Report'
-      | 'Demo'
-      | 'Video'
-      | 'Design'
-      | 'Code'
-      | 'External'
+    | 'Slides'
+    | 'Report'
+    | 'Demo'
+    | 'Video'
+    | 'Design'
+    | 'Code'
+    | 'External'
     url: string
     kind?: 'pdf' | 'link' | 'video' | 'image'
   }[]
@@ -146,7 +146,14 @@ export type Publication = {
   tags?: string[]
   link?: string
   links?: {
-    label: 'Project Page' | 'Dataset' | 'Code' | 'DOI' | 'Website'
+    label:
+      | 'Project Page'
+      | 'Dataset'
+      | 'Code'
+      | 'DOI'
+      | 'Website'
+      | 'OpenReview'
+      | 'PDF'
     url: string
   }[]
   image?: string
@@ -665,25 +672,32 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export const PUBLICATIONS: Publication[] = [
   {
-    title: 'TeamGym (working title)',
+    title:
+      'TeamGym: A Gym for Team Decision-Making by AI Agents with Distributed Information',
     authors: [
-      'Chanwoo Park',
-      '…',
-      'Jaywoong Jeong',
-      '…',
-      'Asuman Özdağlar',
-      'et al.',
+      'Chanwoo Park*',
+      'Zachary Wojtowicz*',
+      'Jaywoong Jeong*',
+      'Yubin Kim',
+      'Taekyun Lee',
+      'Kaiqing Zhang',
+      'Asuman E. Ozdaglar',
     ],
     category: 'preprint',
     venue: 'Preprint · Under review',
     year: '2026',
     status: 'In submission',
-    id: 'pub-orgprocessgym-2026',
+    id: 'pub-teamgym-2026',
+    description:
+      'We introduce TeamGym, an environment for evaluating and training language model-based agents on team decision-making problems with distributed pivotal information. Examining 8 LLMs on 12 corpora, we identify substantial communication and retrieval gaps, and show that reinforcement learning on team decision loss induces emergent coordination and improves decision quality.',
     tags: [
-      'LLM Agents',
       'Multi-Agent Systems',
-      'Social Simulation',
-      'Group Dynamics',
+      'LLM Agents',
+      'Team Decision Making',
+      'Distributed Information',
+      'Communication',
+      'Information Retrieval',
+      'Reinforcement Learning',
       'Organizational AI',
     ],
     selected: true,

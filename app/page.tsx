@@ -116,9 +116,9 @@ function InstitutionLogos({
 
 function Publications() {
   const selectedPublicationIds = [
+    'pub-teamgym-2026',
     'pub-tides-2026',
     'pub-gaze2prompt-2025',
-    'pub-orgprocessgym-2026',
   ]
   const selectedPublications = selectedPublicationIds
     .map((id) => PUBLICATIONS.find((publication) => publication.id === id))
@@ -163,7 +163,7 @@ function Publications() {
                   <span key={`${publication.id}-${author}-${index}`}>
                     <span
                       className={
-                        author === 'Jaywoong Jeong'
+                        author.replace(/[\*†]/g, '').trim() === 'Jaywoong Jeong'
                           ? 'font-medium text-zinc-900 dark:text-zinc-100'
                           : undefined
                       }
@@ -198,9 +198,8 @@ function Publications() {
                           ? (event) => event.preventDefault()
                           : undefined
                       }
-                      className={`${textLink} text-zinc-600 dark:text-zinc-400 ${
-                        publication.link === '#' ? 'cursor-not-allowed' : ''
-                      }`}
+                      className={`${textLink} text-zinc-600 dark:text-zinc-400 ${publication.link === '#' ? 'cursor-not-allowed' : ''
+                        }`}
                     >
                       Paper
                     </a>

@@ -111,7 +111,20 @@ export default function CVPage() {
                 {publication.title}
               </h3>
               <p className="mt-0.5 text-zinc-600 dark:text-zinc-400">
-                {publication.authors.join(', ')}
+                {publication.authors.map((author, index) => (
+                  <span key={`${publication.id}-${author}-${index}`}>
+                    <span
+                      className={
+                        author.replace(/[\*†]/g, '').trim() === 'Jaywoong Jeong'
+                          ? 'font-medium text-zinc-950 dark:text-zinc-100'
+                          : undefined
+                      }
+                    >
+                      {author}
+                    </span>
+                    {index < publication.authors.length - 1 ? ', ' : ''}
+                  </span>
+                ))}
               </p>
               <p className="mt-0.5 text-zinc-500 italic">
                 {publication.venue} · {publication.year}

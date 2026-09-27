@@ -33,68 +33,67 @@ const themeFilters: {
   label: string
   keywords: string[]
 }[] = [
-  { id: 'all', label: 'All Themes', keywords: [] },
-  {
-    id: 'hci',
-    label: 'HCI',
-    keywords: [
-      'hci',
-      'creativity support',
-      'music collaboration',
-      'multimodal',
-      'eye tracking',
-    ],
-  },
-  {
-    id: 'social-simulation',
-    label: 'Social Simulation',
-    keywords: [
-      'social simulation',
-      'llm simulation',
-      'llm personas',
-      'political simulation',
-    ],
-  },
-  {
-    id: 'group-dynamics',
-    label: 'Group Dynamics',
-    keywords: [
-      'group dynamics',
-      'social dynamics',
-      'multi-party interaction',
-      'music collaboration',
-      'organizational ai',
-    ],
-  },
-  {
-    id: 'computational-social-science',
-    label: 'Computational Social Science',
-    keywords: [
-      'computational social science',
-      'policy auditing',
-      'political simulation',
-      'algorithmic fairness',
-      'voter',
-    ],
-  },
-  {
-    id: 'multi-agent',
-    label: 'Multi-Agent Systems',
-    keywords: [
-      'multi-agent systems',
-      'multi-agent',
-      'marl',
-      'llm agents',
-      'organizational ai',
-    ],
-  },
-]
+    { id: 'all', label: 'All Themes', keywords: [] },
+    {
+      id: 'hci',
+      label: 'HCI',
+      keywords: [
+        'hci',
+        'creativity support',
+        'music collaboration',
+        'multimodal',
+        'eye tracking',
+      ],
+    },
+    {
+      id: 'social-simulation',
+      label: 'Social Simulation',
+      keywords: [
+        'social simulation',
+        'llm simulation',
+        'llm personas',
+        'political simulation',
+      ],
+    },
+    {
+      id: 'group-dynamics',
+      label: 'Group Dynamics',
+      keywords: [
+        'group dynamics',
+        'social dynamics',
+        'multi-party interaction',
+        'music collaboration',
+        'organizational ai',
+      ],
+    },
+    {
+      id: 'computational-social-science',
+      label: 'Computational Social Science',
+      keywords: [
+        'computational social science',
+        'policy auditing',
+        'political simulation',
+        'algorithmic fairness',
+        'voter',
+      ],
+    },
+    {
+      id: 'multi-agent',
+      label: 'Multi-Agent Systems',
+      keywords: [
+        'multi-agent systems',
+        'multi-agent',
+        'marl',
+        'llm agents',
+        'organizational ai',
+      ],
+    },
+  ]
 
 const filterButton = (active: boolean) =>
-  `rounded-full px-3 py-1.5 text-sm transition-colors ${
-    active
-      ? 'bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950'
-      : 'bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 dark:ring-zinc-800 dark:hover:bg-zinc-800'
+  `rounded-full px-3 py-1.5 text-sm transition-colors ${active
+    ? 'bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950'
+    : 'bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 dark:ring-zinc-800 dark:hover:bg-zinc-800'
   }`
 
 function VenueWithAward({ venue }: { venue?: string }) {
@@ -133,7 +132,11 @@ function matchesScope(publication: Publication, scope: ScopeFilter) {
   if (scope === 'all') return true
   if (scope === 'selected') return publication.selected
   if (scope === 'first-author') {
-    return publication.authors[0]?.replace(/[\*†]/g, '') === 'Jaywoong Jeong'
+    return publication.authors.some(
+      (author, index) =>
+        author.replace(/[\*†]/g, '').trim() === 'Jaywoong Jeong' &&
+        (index === 0 || author.includes('*')),
+    )
   }
   if (scope === 'awards') {
     return /award|grand prix|spotlight/.test(publicationText(publication))
@@ -269,7 +272,7 @@ export default function PublicationsPage() {
                   <span key={`${publication.id}-${author}-${index}`}>
                     <span
                       className={
-                        author === 'Jaywoong Jeong'
+                        author.replace(/[\*†]/g, '').trim() === 'Jaywoong Jeong'
                           ? 'font-medium text-zinc-900 dark:text-zinc-100'
                           : undefined
                       }
@@ -304,9 +307,8 @@ export default function PublicationsPage() {
                           ? (event) => event.preventDefault()
                           : undefined
                       }
-                      className={`text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-zinc-100 ${
-                        publication.link === '#' ? 'cursor-not-allowed' : ''
-                      }`}
+                      className={`text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-zinc-100 ${publication.link === '#' ? 'cursor-not-allowed' : ''
+                        }`}
                     >
                       Paper
                     </a>

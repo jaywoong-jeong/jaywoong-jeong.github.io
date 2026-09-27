@@ -18,7 +18,7 @@ function Authors({ publication }: { publication: Publication }) {
         <span key={`${publication.id}-${author}-${index}`}>
           <span
             className={
-              author === 'Jaywoong Jeong'
+              author.replace(/[\*†]/g, '').trim() === 'Jaywoong Jeong'
                 ? 'font-medium text-zinc-900 dark:text-zinc-100'
                 : undefined
             }
@@ -231,11 +231,10 @@ export default function PublicationVariantsPage() {
             key={variant.id}
             type="button"
             onClick={() => setActive(variant.id)}
-            className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
-              active === variant.id
+            className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${active === variant.id
                 ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                 : 'border-zinc-200 text-zinc-600 hover:border-zinc-400 dark:border-zinc-700 dark:text-zinc-400'
-            }`}
+              }`}
           >
             {variant.label}
           </button>
