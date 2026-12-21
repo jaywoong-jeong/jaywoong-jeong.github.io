@@ -40,6 +40,7 @@ type WorkExperience = {
   end: string
   link: string
   id: string
+  summary?: string
   details?: string[]
   advisor?: {
     name: string
@@ -136,10 +137,16 @@ type Advisor = {
 // Research/Publications
 export type Publication = {
   id: string
+  code?: string
   title: string
   authors: string[]
   category?: 'peer-reviewed' | 'preprint'
+  // Grouping on the CV page
+  cvType?: 'preprint' | 'conference' | 'poster' | 'workshop' | 'manuscript'
   venue?: string
+  venueShort?: string
+  venueUrl?: string
+  award?: string
   year?: string
   status?: string
   description?: string
@@ -159,6 +166,12 @@ export type Publication = {
   image?: string
   imageAlt?: string
   selected?: boolean
+  // Homepage featured card (Fred Hohman style)
+  featuredImage?: string
+  teaser?: string
+  // Card title split into a bold lead and a lighter remainder
+  featuredTitle?: [string, string]
+  featuredVenue?: string
 }
 
 // Publications data is defined near the end of this file
@@ -463,8 +476,8 @@ export const RESEARCH_EXPERIENCE: ResearchExperience[] = [
   {
     id: 'research-experience-mit-lids',
     institution: 'MIT Laboratory for Information and Decision Systems (LIDS)',
-    role: 'Research Assistant',
-    period: 'Spring & Summer 2026',
+    role: 'Research Intern',
+    period: '2026 — Present',
     advisor: {
       name: 'Asuman Özdağlar',
       link: 'https://asu.mit.edu/',
@@ -476,15 +489,15 @@ export const RESEARCH_EXPERIENCE: ResearchExperience[] = [
       },
     ],
     summary:
-      'Co-authoring TeamGym and studying how strategic LLM agents behave in multi-level organizational structures under human-inspired constraints.',
+      'Build datasets and reinforcement learning pipelines to study how LLM teams make decisions with distributed information.',
     link: 'https://lids.mit.edu/',
     logos: [{ label: 'MIT', domain: 'mit.edu' }],
   },
   {
     id: 'research-experience-aix',
     institution: 'KAIST AI Experience Lab',
-    role: 'Research Intern',
-    period: 'Fall 2024 & Spring 2025',
+    role: 'Research Assistant',
+    period: '2024 — 2026',
     advisor: {
       name: 'Tak Yeon Lee',
       link: 'https://takyeonlee.com/',
@@ -494,36 +507,36 @@ export const RESEARCH_EXPERIENCE: ResearchExperience[] = [
       { name: 'Seon Gyeom Kim', link: 'https://kimseongyeom.github.io/' },
     ],
     summary:
-      'Led DramaForge and co-authored Gaze2Prompt, developing AI systems for constraint-aware creative work and gaze-grounded multimodal interaction.',
+      'Led DramaForge development for script adaptation and co-authored Gaze2Prompt on multimodal input from eye tracking.',
     link: 'https://ai-experience-lab.github.io/',
     logos: [{ label: 'KAIST', domain: 'kaist.ac.kr' }],
   },
   {
     id: 'research-experience-cstl',
     institution: 'KAIST Collaborative Social Technologies Lab',
-    role: 'Research Assistant',
-    period: 'Summer 2025',
+    role: 'Research Intern',
+    period: '2025',
     advisor: {
       name: 'Joseph Seering',
       link: 'https://joseph.seering.org/index.html',
     },
     mentors: [{ name: 'Heechan Lee', link: 'https://heechanlee.com/' }],
     summary:
-      'Co-authored TIDES and built data-processing and annotation workflows for longitudinal, bilingual, multi-party collaboration data.',
+      'Piloted a study of human team collaboration and proposed annotation and analysis schemas for TIDES, a bilingual dataset.',
     link: 'https://cstlab.org/',
     logos: [{ label: 'KAIST', domain: 'kaist.ac.kr' }],
   },
   {
     id: 'research-experience-mit-sloan',
     institution: 'MIT Sloan School of Management',
-    role: 'Research Assistant',
-    period: 'Summer 2024 & Winter 2025',
+    role: 'Research Intern',
+    period: '2024 — 2025',
     advisor: {
       name: 'Johan Chu',
       link: 'https://mitsloan.mit.edu/faculty/directory/johan-chu',
     },
     summary:
-      'Studied shifts in film-industry participation after Netflix and generative AI, and built an LLM classification pipeline over 112M news articles.',
+      'Built a scandal classifier to study attention shifts and examined durable dominance in Korean film and television.',
     link: 'https://mitsloan.mit.edu/faculty/directory/johan-chu',
     logos: [{ label: 'MIT Sloan', domain: 'mitsloan.mit.edu' }],
   },
@@ -533,33 +546,22 @@ export const RESEARCH_COLLABORATIONS: ResearchCollaboration[] = [
   {
     id: 'collaboration-civic-dialogues',
     title: 'LLM-Assisted Sensemaking Across Civic Dialogues',
-    affiliation: 'MIT Media Lab · Center for Constructive Communication',
+    affiliation: 'MIT Center for Constructive Communication',
     collaborators: ['Brandon Roy'],
-    period: 'Ongoing',
+    period: '2026 — Present',
     summary:
-      'Mapping shared themes, disagreements, and perspective structures while evaluating whether LLM-generated completions preserve the diversity of human contributions.',
+      'Develop methods to help policymakers map perspectives across civic dialogues and trace them to their sources.',
     logos: [{ label: 'MIT Media Lab', domain: 'media.mit.edu' }],
   },
   {
     id: 'collaboration-gaze-accessibility',
     title: 'Gaze-Grounded Web Accessibility',
-    affiliation: 'University of Utah · Carnegie Mellon University',
-    collaborators: ['Yue Jiang', 'Jeffrey P. Bigham', 'Jae Young Choi'],
-    period: 'Ongoing',
+    affiliation: 'University of Utah and Carnegie Mellon University',
+    collaborators: ['Yue Jiang', 'Jeffrey P. Bigham'],
+    period: '2026 — Present',
     summary:
-      'Aligning eye-tracking traces with interactive web components and designing WebArena tasks for gaze-informed web access for blind and low-vision users.',
+      'Map eye-tracking data to web elements to support screen-reader navigation.',
     logos: [{ label: 'University of Utah', domain: 'cs.utah.edu' }],
-  },
-  {
-    id: 'collaboration-electoral-trajectories',
-    title:
-      'Aggregate Electoral Opinion Trajectories with LLM Personas and Media Exposure',
-    affiliation: 'MIT Sloan School of Management',
-    collaborators: ['Robin Na', 'Michiel Bakker'],
-    period: 'Ongoing',
-    summary:
-      'Extending an initial workshop study into auditable simulations of aggregate electoral opinion trajectories under evolving media exposure.',
-    logos: [{ label: 'MIT Sloan', domain: 'mitsloan.mit.edu' }],
   },
 ]
 
@@ -571,9 +573,18 @@ export const INDUSTRY_EXPERIENCE: WorkExperience[] = [
     end: 'May 2026',
     link: '#',
     id: 'industry-trax-2025',
+    summary:
+      'Led user research and software development for an asynchronous music collaboration tool.',
   },
-  WORK_EXPERIENCE.find((item) => item.id === 'work-companyk-2023')!,
-  WORK_EXPERIENCE.find((item) => item.id === 'work-hiconsy-2022')!,
+  {
+    ...WORK_EXPERIENCE.find((item) => item.id === 'work-companyk-2023')!,
+    summary:
+      'Evaluated technology startups and supported investment due diligence.',
+  },
+  {
+    ...WORK_EXPERIENCE.find((item) => item.id === 'work-hiconsy-2022')!,
+    summary: 'Studied educational materials and conducted user research.',
+  },
 ]
 
 export const LEADERSHIP_ACTIVITIES: LeadershipActivity[] = [
@@ -676,18 +687,40 @@ export const PUBLICATIONS: Publication[] = [
       'TeamGym: A Gym for Team Decision-Making by AI Agents with Distributed Information',
     authors: [
       'Chanwoo Park*',
-      'Zachary Wojtowicz*',
       'Jaywoong Jeong*',
+      'Zachary Wojtowicz',
       'Yubin Kim',
       'Taekyun Lee',
       'Kaiqing Zhang',
-      'Asuman E. Ozdaglar',
+      'Asuman Ozdaglar',
     ],
-    category: 'preprint',
-    venue: 'Preprint · Under review',
-    year: '2026',
-    status: 'In submission',
+    category: 'peer-reviewed',
+    cvType: 'conference',
+    venue: 'International Conference on Learning Representations',
+    venueShort: 'ICLR',
+    year: '2027',
     id: 'pub-teamgym-2026',
+    code: 'C1',
+    featuredImage: '/publications/featured/teamgym.png',
+    featuredVenue: 'ICLR 2027',
+    teaser:
+      'A gym for training LLM teams that must pool what each member knows to reach one decision.',
+    link: 'https://arxiv.org/abs/2610.37571',
+    links: [
+      { label: 'Project Page', url: 'https://teamgym.vercel.app/' },
+      {
+        label: 'OpenReview',
+        url: 'https://openreview.net/forum?id=TRVP5LTMC9',
+      },
+      {
+        label: 'Code',
+        url: 'https://github.com/chanwoo-park-official/TeamGym',
+      },
+      {
+        label: 'Dataset',
+        url: 'https://huggingface.co/datasets/TeamGym/teamgym-datasets',
+      },
+    ],
     description:
       'We introduce TeamGym, an environment for evaluating and training language model-based agents on team decision-making problems with distributed pivotal information. Examining 8 LLMs on 12 corpora, we identify substantial communication and retrieval gaps, and show that reinforcement learning on team decision loss induces emergent coordination and improves decision quality.',
     tags: [
@@ -704,6 +737,49 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     title:
+      'Human-Grounded Representations for Neuro-Symbolic Monitoring of Multi-Agent Coordination',
+    authors: [
+      'Donggun Lee',
+      'Kyungyoon Jung',
+      'Hyun Seung Moon',
+      'Jaywoong Jeong',
+      'Eunji Shin',
+      'Seon Gyeom Kim',
+      'SeongWon Hong',
+      'Juho Kim',
+      'Tak Yeon Lee',
+    ],
+    category: 'peer-reviewed',
+    cvType: 'workshop',
+    venue: 'NeurIPS Workshop on Neuro-Symbolic Embodied Intelligence',
+    venueShort: 'NEmo',
+    venueUrl: 'https://nemo.semantic.review/#accepted-papers',
+    award: 'Best Poster Award',
+    year: '2026',
+    id: 'pub-nemo-2026',
+    code: 'W1',
+    tags: [
+      'Multi-Agent Systems',
+      'Neuro-Symbolic',
+      'Coordination',
+      'Human-Grounded Representations',
+    ],
+  },
+  {
+    title: 'PMDA: Mechanistic Data Attribution for Steerable Pluralism',
+    authors: ['Jaywoong Jeong', 'Sung Cho'],
+    category: 'peer-reviewed',
+    cvType: 'workshop',
+    venue: 'NeurIPS Workshop on Data Attribution and Provenance',
+    venueShort: 'ATTRIB',
+    venueUrl: 'https://attrib-workshop.cc/',
+    year: '2026',
+    id: 'pub-pmda-2026',
+    code: 'W2',
+    tags: ['Data Attribution', 'Pluralistic Alignment', 'Interpretability'],
+  },
+  {
+    title:
       'TIDES: A Longitudinal Bilingual Dataset for Modeling Multi-Party Social Dynamics',
     authors: [
       'Heechan Lee*',
@@ -714,20 +790,25 @@ export const PUBLICATIONS: Publication[] = [
       'Joseph Seering',
     ],
     category: 'peer-reviewed',
-    venue: 'COLM',
+    cvType: 'conference',
+    venue: 'Conference on Language Modeling',
+    venueShort: 'COLM',
     year: '2026',
-    status: 'To appear',
     id: 'pub-tides-2026',
+    code: 'C2',
+    featuredImage: '/publications/featured/tides.png',
+    featuredVenue: 'COLM 2026',
+    selected: true,
     tags: [
       'Computational Social Science',
       'Group Dynamics',
       'Dataset',
       'Multi-Party Interaction',
     ],
-    selected: true,
-    link: '#',
+    link: 'https://arxiv.org/pdf/2608.01724',
     links: [
       { label: 'Project Page', url: 'https://tides.cstlab.org' },
+      { label: 'Code', url: 'https://github.com/cstl-kaist/TIDES_dataset' },
       {
         label: 'Dataset',
         url: 'https://huggingface.co/datasets/hclee99/TIDES',
@@ -736,13 +817,25 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     title:
-      'Simulating Individual Voter Trajectories with LLM Personas and Media Exposure',
+      'Simulating Aggregate Electoral Opinion Trajectories with LLM Personas and Media Exposure',
     authors: ['Jaywoong Jeong', 'Robin Na'],
     category: 'peer-reviewed',
+    cvType: 'workshop',
     venue:
       'COLM Workshop on Social Simulation with LLMs: Fidelity in Applications',
+    venueUrl: 'https://sites.google.com/view/social-sims-with-llms/',
     year: '2026',
     id: 'pub-voter-trajectories-2026',
+    code: 'W3',
+    link: '/publications/COLM_2026_SocialSim_Electoral-Opinion-Trajectories.pdf',
+    featuredImage: '/publications/featured/electoral.png',
+    featuredTitle: [
+      'Electoral Opinion Trajectories',
+      ' with LLM Personas and Media Exposure',
+    ],
+    featuredVenue: 'COLM 2026 Workshop · Social Simulation with LLMs',
+    teaser:
+      'LLM personas that carry their beliefs forward as campaign news arrives, audited against how the polls actually moved.',
     tags: [
       'Social Simulation',
       'Computational Social Science',
@@ -755,7 +848,10 @@ export const PUBLICATIONS: Publication[] = [
       'Let Them Speak: Finding Who Policy Leaves Behind via Blind-Spot-Targeted LLM Simulation',
     authors: ['Jaywoong Jeong'],
     category: 'peer-reviewed',
-    venue: 'ACM CHI Workshop on LLM Agent Simulation for Policy (PoliSim)',
+    cvType: 'workshop',
+    venue: 'CHI Workshop on LLM Agent Simulation for Policy',
+    venueShort: 'PoliSim',
+    venueUrl: 'https://polisim.net/#accepted-papers',
     year: '2026',
     description:
       'Proposes Let Them Speak, a framework for ex-ante policy auditing that uses blind-spot-targeted LLM simulation to identify and generate the voices of structurally excluded individuals.',
@@ -768,8 +864,14 @@ export const PUBLICATIONS: Publication[] = [
     ],
     link: '/publications/CHI_2026_PoliSim_Let-Them-Speak.pdf',
     id: 'pub-let-them-speak-2026',
+    code: 'W4',
+    featuredImage: '/publications/featured/let-them-speak.png',
+    featuredVenue: 'CHI 2026 Workshop · PoliSim',
+    teaser:
+      'Simulating the people a bill narrowly leaves out, so their problems surface before it passes.',
     image: '/publications/let-them-speak-cover.png',
     imageAlt: 'Let Them Speak cover',
+    selected: true,
   },
   {
     title: 'TRAX: Bridging the Gap in Asynchronous Music Collaboration',
@@ -780,11 +882,13 @@ export const PUBLICATIONS: Publication[] = [
       'Dohyun Ko*',
       'Jiwon Eom*',
       'Sangmin Lim*',
-      'Juchan Lee†',
+      'Juchan Lee',
     ],
     category: 'peer-reviewed',
+    cvType: 'workshop',
     venue:
-      'ACM CHI Workshop on Herding CATs: Making Sense of Creative Activity Traces',
+      'CHI Workshop on Herding CATs: Making Sense of Creative Activity Traces',
+    venueUrl: 'https://herding-cats-ws.github.io/#accepted-papers',
     year: '2026',
     description:
       'Introduces Trax, a web-based environment that visualizes the opaque trajectories of asynchronous music production by coupling Timestamped Pinning with Automated Audio Diff.',
@@ -796,6 +900,7 @@ export const PUBLICATIONS: Publication[] = [
     ],
     link: '/publications/CHI_2026_Herding-CATs_TRAX- Bridging the Gap in Asynchronous Music Collaboration.pdf',
     id: 'pub-trax-2026',
+    code: 'W5',
     image: '/publications/trax-cover.png',
     imageAlt: 'TRAX cover',
   },
@@ -804,15 +909,17 @@ export const PUBLICATIONS: Publication[] = [
       'Towards Socially Intelligent Agents: An LLM-MARL Framework for Social Deduction Games',
     authors: ['Jaywoong Jeong'],
     category: 'peer-reviewed',
+    cvType: 'workshop',
     venue:
-      'AAAI Workshop on Advancing Artificial Intelligence through Theory of Mind (ToM4AI)',
+      'AAAI Workshop on Advancing Artificial Intelligence through Theory of Mind',
+    venueShort: 'ToM4AI',
+    venueUrl: 'https://tom4ai.github.io/events/AAAI2026/',
     year: '2026',
-    status:
-      'AAAI Workshop Advancing Artificial Intelligence through Theory of Mind, 2026',
     description:
       'We propose a unified MARL framework that formulates diverse, language-based social deduction games within a shared POMDP. A dense, Theory-of-Mind-inspired reward models how agents influence each other\'s beliefs—encouraging persuasion for "honest" roles and deception for "hidden" ones. This early-stage work aims to establish a foundation for training and evaluating transferable social reasoning skills such as bluffing, cooperation, and misdirection across different games.',
     link: '/publications/Towards Socially Intelligent Agents An LLM-MARL Framework for Social Deduction Games.pdf',
     id: 'pub-tom-aaai-2026',
+    code: 'W6',
     tags: [
       'Multi-Agent Systems',
       'Social Simulation',
@@ -823,23 +930,25 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     title:
-      'Structuring the Stage: LLM-Assisted Script Adaptation under Production Constraints',
+      'DramaForge: LLM-Assisted Script Adaptation under Production Constraints',
     authors: [
       'Jaywoong Jeong',
       'Jae Young Choi',
       'Seon Gyeom Kim',
+      'Jaeryung Chung',
       'Tak Yeon Lee',
     ],
     category: 'preprint',
-    venue:
-      'Preprint · KAIST Undergraduate Research Program Grand Prix (1st Place)',
+    cvType: 'manuscript',
+    venue: 'Manuscript in preparation',
+    award:
+      'KAIST Undergraduate Research Program Grand Prix (President’s Award, 1st Place)',
     year: '2025',
-    status:
-      "Preprint, 2025 — KAIST Undergraduate Research Program (URP) Grand Prix (President's Award)",
     description:
       "DramaForge is a system that uses LLMs to analyze theatrical scripts' structural dependencies and propose targeted adaptation options that meet user constraints while supporting collaborative workflows and maintaining human creative control. We are currently conducting an in-lab user study to evaluate UX and workflow impacts.",
     link: '/publications/DramaForge_UnderReview.pdf',
     id: 'pub-dramaforge-2025',
+    code: 'M1',
     tags: ['HCI', 'LLM', 'Creativity Support'],
     image: '/publications/DramaForge-Cover.png',
     imageAlt: 'DramaForge cover',
@@ -856,17 +965,19 @@ export const PUBLICATIONS: Publication[] = [
       'Tak Yeon Lee',
     ],
     category: 'peer-reviewed',
-    venue: 'ACM UbiComp/ISWC Poster · Best Poster Award',
+    cvType: 'poster',
+    venue: 'ACM UbiComp/ISWC Companion',
+    venueUrl: 'https://doi.org/10.1145/3714394.3754401',
+    award: 'Best Poster Award',
     year: '2025',
-    status: 'UbiComp Companion, 2025 — Best Poster Award',
     description:
       'Proposes a method for converting eye-tracking signals into visual prompts to enhance multimodal LLM performance, enabling attention-aware interaction and analysis.',
     link: '/publications/Gaze2Prompt_Turning_Eye_Tracking_Data_into_Visual_Prompts_for_Multimodal_LLMs.pdf',
     id: 'pub-gaze2prompt-2025',
-    tags: ['HCI', 'Multimodal', 'Eye Tracking', 'LLM', 'Best Poster Award'],
+    code: 'P1',
+    tags: ['HCI', 'Multimodal', 'Eye Tracking', 'LLM'],
     image: '/publications/Gaze2Prompt Cover.png',
     imageAlt: 'Gaze2Prompt cover',
-    selected: true,
     links: [
       { label: 'Project Page', url: '/research/gaze-aware-interaction' },
       { label: 'DOI', url: 'https://doi.org/10.1145/3714394.3754401' },
@@ -886,6 +997,18 @@ export const PUBLICATIONS: Publication[] = [
     imageAlt: 'Placeholder image',
   },
 ]
+
+// Venue line used on the homepage and publications page,
+// e.g. "Conference on Language Modeling (COLM) · Best Poster Award".
+export function venueLabel(publication: Publication) {
+  return [
+    publication.venue &&
+      `${publication.venue}${publication.venueShort ? ` (${publication.venueShort})` : ''}`,
+    publication.award,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
 
 // Research items (content lives in /app/research/*/page.mdx)
 export const RESEARCH_ITEMS: ResearchItem[] = [

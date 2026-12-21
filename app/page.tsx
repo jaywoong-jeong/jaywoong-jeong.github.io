@@ -6,6 +6,7 @@ import { motion } from 'motion/react'
 import { Spotlight } from '@/components/ui/spotlight'
 import { ObfuscatedEmailLink } from '@/components/ObfuscatedEmailLink'
 import {
+  INDUSTRY_EXPERIENCE,
   PROJECTS,
   PUBLICATIONS,
   RESEARCH_COLLABORATIONS,
@@ -14,10 +15,10 @@ import {
 
 const LINKS = {
   kaist: 'https://www.kaist.ac.kr/en/',
-  lids: 'https://lids.mit.edu/',
-  ael: 'https://ai-experience-lab.github.io/',
   takyeon: 'https://takyeonlee.com/',
   asuman: 'https://asu.mit.edu/',
+  seering: 'https://joseph.seering.org/index.html',
+  johan: 'https://mitsloan.mit.edu/faculty/directory/johan-chu',
 }
 
 const VARIANTS_CONTAINER = {
@@ -35,26 +36,10 @@ const VARIANTS_SECTION = {
 
 const TRANSITION_SECTION = { duration: 0.3 }
 
+const emphasis = 'font-medium text-zinc-900 dark:text-zinc-100'
+
 const textLink =
   'underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-950 dark:decoration-zinc-700 dark:hover:text-zinc-100'
-
-function VenueWithAward({ venue }: { venue?: string }) {
-  const match = venue?.match(
-    /(Best Poster Award|Grand Prix|Spotlight(?:\s*\([^)]*\))?)/i,
-  )
-
-  if (!venue || !match || match.index === undefined) return venue
-
-  return (
-    <>
-      {venue.slice(0, match.index)}
-      <span aria-label="Award" title="Award">
-        🏆{' '}
-      </span>
-      {venue.slice(match.index)}
-    </>
-  )
-}
 
 function Section({
   id,
@@ -114,15 +99,74 @@ function InstitutionLogos({
   )
 }
 
+// Compact inline citation tag like [C1], [W4] with hover title tooltip.
+function Cite({ id }: { id: string }) {
+  const publication = PUBLICATIONS.find((item) => item.id === id)
+  if (!publication?.code) return null
+  const href =
+    (publication.link !== '#' && publication.link) ||
+    publication.links?.[0]?.url ||
+    publication.venueUrl
+  const venue =
+    publication.featuredVenue ??
+    (publication.venueShort
+      ? `${publication.venueShort} ${publication.year}`
+      : `${publication.venue}${publication.year ? ` ${publication.year}` : ''}`)
+  const tooltip = `${publication.title} (${venue})`
+  const className =
+    'ml-1 inline-block font-mono text-xs text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+  if (!href) {
+    return (
+      <span title={tooltip} className={className}>
+        [{publication.code}]
+      </span>
+    )
+  }
+  return (
+    <a
+      href={href}
+      {...externalProps(href)}
+      title={tooltip}
+      className={className}
+    >
+      [{publication.code}]
+    </a>
+  )
+}
+
+function externalProps(url?: string) {
+  return url?.startsWith('http')
+    ? { target: '_blank', rel: 'noopener noreferrer' }
+    : {}
+}
+
+// "TeamGym: A Gym for ..." -> "TeamGym"; titles without a colon stay whole.
+function shortTitle(title: string) {
+  const [head, ...rest] = title.split(': ')
+  return rest.length && head.length <= 24 ? (
+    <>
+      {head}
+      <span className="font-normal text-zinc-500 dark:text-zinc-400">
+        : {rest.join(': ')}
+      </span>
+    </>
+  ) : (
+    title
+  )
+}
+
+const SELECTED_PUBLICATION_ORDER = [
+  'pub-teamgym-2026',
+  'pub-let-them-speak-2026',
+  'pub-tides-2026',
+]
+
 function Publications() {
-  const selectedPublicationIds = [
-    'pub-teamgym-2026',
-    'pub-tides-2026',
-    'pub-gaze2prompt-2025',
-  ]
-  const selectedPublications = selectedPublicationIds
-    .map((id) => PUBLICATIONS.find((publication) => publication.id === id))
-    .filter((publication) => publication !== undefined)
+  const selectedPublications = SELECTED_PUBLICATION_ORDER.map((id) =>
+    PUBLICATIONS.find((publication) => publication.id === id),
+  ).filter((publication): publication is (typeof PUBLICATIONS)[number] =>
+    Boolean(publication?.selected),
+  )
 
   return (
     <Section
@@ -137,95 +181,106 @@ function Publications() {
         </Link>
       }
     >
-      <ul className="space-y-3">
-        {selectedPublications.map((publication) => (
-          <motion.li
-            key={publication.id}
-            variants={VARIANTS_SECTION}
-            transition={TRANSITION_SECTION}
-            whileHover={{ y: -2 }}
-            className="group relative rounded-2xl bg-white p-4 text-sm leading-relaxed ring-1 ring-zinc-200/60 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm hover:ring-zinc-300/80 dark:bg-zinc-950 dark:ring-zinc-800/70 dark:hover:ring-zinc-700"
-          >
-            <Spotlight
-              size={220}
-              className="from-zinc-100 via-zinc-100/70 to-transparent dark:from-zinc-800 dark:via-zinc-900 dark:to-transparent"
-            />
-            <div className="relative z-10 min-w-0 py-0.5">
-              <p className="text-base leading-snug text-zinc-900 dark:text-zinc-100">
-                <span className="font-medium">{publication.title}.</span>
-              </p>
-              <p className="mt-1 text-zinc-500 italic dark:text-zinc-400">
-                <VenueWithAward venue={publication.venue} /> ·{' '}
-                {publication.year}
-              </p>
-              <p className="mt-0.5 text-zinc-600 dark:text-zinc-400">
-                {publication.authors.map((author, index) => (
-                  <span key={`${publication.id}-${author}-${index}`}>
-                    <span
-                      className={
-                        author.replace(/[\*†]/g, '').trim() === 'Jaywoong Jeong'
-                          ? 'font-medium text-zinc-900 dark:text-zinc-100'
-                          : undefined
-                      }
-                    >
-                      {author}
-                    </span>
-                    {index < publication.authors.length - 1 ? ', ' : ''}
-                  </span>
-                ))}
-              </p>
-              {(publication.link || publication.links?.length) && (
-                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                  {publication.link && (
-                    <a
-                      href={publication.link}
-                      target={publication.link === '#' ? undefined : '_blank'}
-                      rel={
-                        publication.link === '#'
-                          ? undefined
-                          : 'noopener noreferrer'
-                      }
-                      aria-disabled={
-                        publication.link === '#' ? 'true' : undefined
-                      }
-                      title={
-                        publication.link === '#'
-                          ? 'Paper coming soon'
-                          : undefined
-                      }
-                      onClick={
-                        publication.link === '#'
-                          ? (event) => event.preventDefault()
-                          : undefined
-                      }
-                      className={`${textLink} text-zinc-600 dark:text-zinc-400 ${publication.link === '#' ? 'cursor-not-allowed' : ''
-                        }`}
-                    >
-                      Paper
-                    </a>
-                  )}
-                  {publication.links?.map((link) => (
-                    <a
-                      key={`${publication.id}-${link.label}`}
-                      href={link.url}
-                      target={
-                        link.url.startsWith('http') ? '_blank' : undefined
-                      }
-                      rel={
-                        link.url.startsWith('http')
-                          ? 'noopener noreferrer'
-                          : undefined
-                      }
-                      className={`${textLink} text-zinc-600 dark:text-zinc-400`}
-                    >
-                      {link.label}
-                    </a>
-                  ))}
+      <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {selectedPublications.map((publication) => {
+          const href =
+            (publication.link !== '#' && publication.link) ||
+            publication.links?.[0]?.url ||
+            publication.venueUrl
+          const links = [
+            ...(publication.link && publication.link !== '#'
+              ? [{ label: 'Paper', url: publication.link }]
+              : []),
+            ...(publication.links ?? []).filter(
+              (link) => link.label !== 'DOI' && link.label !== 'OpenReview',
+            ),
+          ]
+          return (
+            <motion.li
+              key={publication.id}
+              variants={VARIANTS_SECTION}
+              transition={TRANSITION_SECTION}
+              className="group flex flex-col"
+            >
+              <a
+                href={href}
+                {...externalProps(href)}
+                className="block overflow-hidden rounded-lg ring-1 ring-zinc-200 transition-shadow group-hover:shadow-md dark:ring-zinc-800"
+              >
+                <div className="relative aspect-[16/9] bg-white">
+                  <Image
+                    src={
+                      publication.featuredImage ||
+                      publication.image ||
+                      '/next.svg'
+                    }
+                    alt={`${publication.title} figure`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
                 </div>
-              )}
-            </div>
-          </motion.li>
-        ))}
+              </a>
+              <div className="mt-4 flex flex-1 flex-col">
+                <h3 className="leading-snug font-semibold text-zinc-900 dark:text-zinc-100">
+                  <a
+                    href={href}
+                    {...externalProps(href)}
+                    className="hover:text-zinc-600 dark:hover:text-zinc-300"
+                  >
+                    {publication.featuredTitle ? (
+                      <>
+                        {publication.featuredTitle[0]}
+                        <span className="font-normal text-zinc-500 dark:text-zinc-400">
+                          {publication.featuredTitle[1]}
+                        </span>
+                      </>
+                    ) : (
+                      shortTitle(publication.title)
+                    )}
+                  </a>
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  {publication.authors.map((author, index) => (
+                    <span key={`${publication.id}-${author}-${index}`}>
+                      <span
+                        className={
+                          author.replace(/[\*†]/g, '').trim() ===
+                          'Jaywoong Jeong'
+                            ? 'font-medium text-zinc-900 dark:text-zinc-100'
+                            : undefined
+                        }
+                      >
+                        {author}
+                      </span>
+                      {index < publication.authors.length - 1 ? ', ' : ''}
+                    </span>
+                  ))}
+                </p>
+                <div className="mt-auto pt-3">
+                  <p className="text-xs font-medium text-zinc-500 italic dark:text-zinc-400">
+                    {publication.featuredVenue ??
+                      `${publication.venueShort ?? publication.venue} ${publication.year}`}
+                  </p>
+                  {links.length > 0 && (
+                    <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                      {links.map((link) => (
+                        <a
+                          key={`${publication.id}-${link.label}`}
+                          href={link.url}
+                          {...externalProps(link.url)}
+                          className={`${textLink} text-zinc-500 dark:text-zinc-400`}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </motion.li>
+          )
+        })}
       </ul>
     </Section>
   )
@@ -298,20 +353,29 @@ export default function Personal() {
       <motion.section
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
+        // Tighter than the default space-y-16 gap before Selected Publications
+        className="mb-10"
       >
-        <div className="max-w-5xl space-y-4 text-zinc-600 dark:text-zinc-400">
+        <div className="max-w-5xl space-y-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
           <p>
-            Hello! I&apos;m an undergraduate student at{' '}
-            <a href={LINKS.kaist} className={textLink}>
+            I&apos;m an undergraduate at{' '}
+            <a
+              href={LINKS.kaist}
+              {...externalProps(LINKS.kaist)}
+              className={textLink}
+            >
               KAIST
-            </a>{' '}
-            affiliated with{' '}
+            </a>
+            , majoring in{' '}
+            <strong className={emphasis}>Mathematical Sciences</strong> and{' '}
+            <strong className={emphasis}>Human–AI Interaction</strong>, a
+            self-designed major through the{' '}
             <a
               href="https://sts.kaist.ac.kr/en/"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-baseline outline-none"
-              aria-label="Learn about KAIST School of Transdisciplinary Studies"
+              aria-label="What is STS? KAIST School of Transdisciplinary Studies"
             >
               <abbr
                 title="School of Transdisciplinary Studies"
@@ -327,53 +391,66 @@ export default function Personal() {
                   (What is STS?)
                 </span>
               </span>
-            </a>{' '}
-            and the Math Department, with a minor in Design. My work sits at
-            the intersection of social AI, multi-agent systems, and
-            human-computer interaction. I am especially interested in how AI
-            systems can understand people and groups—and how they can augment
-            human creativity, collaboration, and decision-making.
-          </p>
-          <p>
-            I currently conduct research with{' '}
-            <a href={LINKS.asuman} className={textLink}>
+            </a>
+            . I currently work with{' '}
+            <a
+              href={LINKS.asuman}
+              {...externalProps(LINKS.asuman)}
+              className={textLink}
+            >
               Asuman Özdağlar
             </a>{' '}
-            at{' '}
-            <a href={LINKS.lids} className={textLink}>
-              MIT LIDS
-            </a>{' '}
-            and with{' '}
-            <a href={LINKS.takyeon} className={textLink}>
+            at MIT and{' '}
+            <a
+              href={LINKS.takyeon}
+              {...externalProps(LINKS.takyeon)}
+              className={textLink}
+            >
               Tak Yeon Lee
             </a>{' '}
-            at{' '}
-            <a href={LINKS.ael} className={textLink}>
-              AI Experience Lab
+            at KAIST, and previously worked with{' '}
+            <a
+              href={LINKS.seering}
+              {...externalProps(LINKS.seering)}
+              className={textLink}
+            >
+              Joseph Seering
+            </a>{' '}
+            and{' '}
+            <a
+              href={LINKS.johan}
+              {...externalProps(LINKS.johan)}
+              className={textLink}
+            >
+              Johan Chu
             </a>
-            . Across these projects, I combine computational methods, system
-            development, and human-centered evaluation to study how intelligent
-            systems behave in real-world social and organizational contexts.
-            Outside of research, I secretly pursue theater and
-            stand-up comedy.{' '}
-            <Link href="/artist" className={textLink}>
-              Check out my creative page
-            </Link>{' '}
-            to see more of my creative work.
+            .
           </p>
           <p>
-            I also keep a{' '}
-            <a
-              href="#"
-              aria-disabled="true"
-              title="Research manifesto coming soon"
-              onClick={(event) => event.preventDefault()}
-              className={`${textLink} cursor-not-allowed`}
-            >
-              research manifesto
-            </a>{' '}
-            on the research I want to pursue, the problems I hope to solve, and
-            the kind of life I want to live.
+            My research goal is to build AI that augments human capabilities
+            across human–AI collaboration, the future of work, and democratic
+            decision-making. I model people whose views differ and change over
+            time
+            <Cite id="pub-pmda-2026" />
+            <Cite id="pub-voter-trajectories-2026" />
+            <Cite id="pub-let-them-speak-2026" />, study how human and AI teams
+            share distributed information and decide together
+            <Cite id="pub-teamgym-2026" />
+            <Cite id="pub-tides-2026" />
+            <Cite id="pub-nemo-2026" />
+            <Cite id="pub-tom-aaai-2026" />, and build interactive tools that
+            support human creativity and agency
+            <Cite id="pub-dramaforge-2025" />
+            <Cite id="pub-gaze2prompt-2025" />
+            <Cite id="pub-trax-2026" />.
+          </p>
+          <p>
+            Outside of research, I secretly pursue theater and stand-up comedy.
+            Check out my{' '}
+            <Link href="/artist" className={textLink}>
+              creative page
+            </Link>{' '}
+            to see more.
           </p>
         </div>
       </motion.section>
@@ -510,6 +587,56 @@ export default function Personal() {
             </motion.article>
           ))}
         </div>
+      </Section>
+
+      <Section id="work-experience" title="Work Experience">
+        <ol className="space-y-2">
+          {INDUSTRY_EXPERIENCE.map((work) => (
+            <motion.li
+              key={work.id}
+              variants={VARIANTS_SECTION}
+              transition={TRANSITION_SECTION}
+              whileHover={{ y: -2 }}
+              className="relative overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:bg-zinc-950 dark:ring-zinc-800/70"
+            >
+              <Spotlight
+                size={180}
+                className="from-zinc-100 via-zinc-100/70 to-transparent dark:from-zinc-800 dark:via-zinc-900 dark:to-transparent"
+              />
+              <div className="relative z-10 min-w-0">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                  <div className="min-w-0">
+                    <h3 className="font-medium text-zinc-900 dark:text-zinc-100">
+                      {work.link && work.link !== '#' ? (
+                        <a
+                          href={work.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="transition-colors hover:text-zinc-600 dark:hover:text-zinc-300"
+                        >
+                          {work.company} ↗
+                        </a>
+                      ) : (
+                        work.company
+                      )}
+                    </h3>
+                    <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+                      {work.title}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm text-zinc-400 tabular-nums">
+                    {work.start} — {work.end}
+                  </span>
+                </div>
+                {work.summary && (
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {work.summary}
+                  </p>
+                )}
+              </div>
+            </motion.li>
+          ))}
+        </ol>
       </Section>
 
       <SelectedProjects />

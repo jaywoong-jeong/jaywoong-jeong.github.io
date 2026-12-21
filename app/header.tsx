@@ -62,13 +62,8 @@ export function Header() {
           >
             {isArtist
               ? 'Writer, Actor, and Stand-Up Comedian'
-              : 'Math & STS @ KAIST'}
+              : 'Math & HAI @ KAIST'}
           </TextEffect>
-          {!isArtist && (
-            <p className="mt-1 max-w-[270px] text-xs leading-relaxed text-zinc-400 dark:text-zinc-500">
-              HCI · Computational Social Science · Multi-Agent Systems
-            </p>
-          )}
         </div>
       </div>
 
