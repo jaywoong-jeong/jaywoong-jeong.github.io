@@ -447,10 +447,7 @@ export default function Personal() {
               I study how groups of people and AI agents share distributed
               information and coordinate decisions, combining longitudinal team
               data
-              <Cite id="pub-tides-2026" />,{' '}
-              <strong className={emphasis}>
-                multi-agent reinforcement learning
-              </strong>
+              <Cite id="pub-tides-2026" />, multi-agent reinforcement learning
               <Cite id="pub-teamgym-2026" />, and human-grounded monitoring
               <Cite id="pub-nemo-2026" />.
             </li>
