@@ -432,9 +432,10 @@ export default function Personal() {
               Johan Chu
             </a>
             . I use computational methods to build AI that augments people,
-            preserves human agency, and enhances their judgment and capability
-            across human–AI collaboration, the future of work, and democratic
-            decision-making. I pursue this through two connected threads:
+            preserves human agency, and enhances their judgment and capability.
+            My work focuses on human–AI collaboration, the future of work, and
+            democratic decision-making. I pursue this through two connected
+            threads:
           </p>
           <ul className="list-disc space-y-2.5 pl-5">
             <li>
