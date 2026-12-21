@@ -427,22 +427,18 @@ export default function Personal() {
             .
           </p>
           <p>
-            My research goal is to build AI that augments human capabilities
-            across human–AI collaboration, the future of work, and democratic
-            decision-making. I model people whose views differ and change over
-            time
-            <Cite id="pub-pmda-2026" />
+            My research goal is to build AI that augments human capabilities in
+            human–AI collaboration, the future of work, and democratic
+            decision-making. I model plural, dynamic human perspectives
             <Cite id="pub-voter-trajectories-2026" />
             <Cite id="pub-let-them-speak-2026" />, study how human and AI teams
             share distributed information and decide together
             <Cite id="pub-teamgym-2026" />
             <Cite id="pub-tides-2026" />
-            <Cite id="pub-nemo-2026" />
-            <Cite id="pub-tom-aaai-2026" />, and build interactive tools that
-            support human creativity and agency
+            <Cite id="pub-nemo-2026" />, and build interactive tools that
+            support human creativity and agency across modalities
             <Cite id="pub-dramaforge-2025" />
-            <Cite id="pub-gaze2prompt-2025" />
-            <Cite id="pub-trax-2026" />.
+            <Cite id="pub-gaze2prompt-2025" />.
           </p>
           <p>
             Outside of research, I secretly pursue theater and stand-up comedy.
