@@ -103,10 +103,19 @@ function InstitutionLogos({
 function Cite({ id }: { id: string }) {
   const publication = PUBLICATIONS.find((item) => item.id === id)
   if (!publication?.code) return null
-  const href =
+  const projectPageUrl = publication.links?.find(
+    (item) => item.label === 'Project Page',
+  )?.url
+  const fallbackHref =
     (publication.link !== '#' && publication.link) ||
     publication.links?.[0]?.url ||
     publication.venueUrl
+  const href =
+    publication.cvType === 'workshop'
+      ? publication.venueUrl || fallbackHref
+      : publication.cvType === 'conference'
+        ? projectPageUrl || fallbackHref
+        : fallbackHref
   const venue =
     publication.featuredVenue ??
     (publication.venueShort
@@ -114,7 +123,7 @@ function Cite({ id }: { id: string }) {
       : `${publication.venue}${publication.year ? ` ${publication.year}` : ''}`)
   const tooltip = `${publication.title} (${venue})`
   const className =
-    'ml-1 inline-block font-mono text-xs text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+    'ml-1 inline-block font-mono text-xs text-[#704760] underline-offset-4 transition-colors hover:underline dark:text-[#c9a3bb]'
   if (!href) {
     return (
       <span title={tooltip} className={className}>
@@ -246,7 +255,7 @@ function Publications() {
                       <span
                         className={
                           author.replace(/[\*†]/g, '').trim() ===
-                          'Jaywoong Jeong'
+                            'Jaywoong Jeong'
                             ? 'font-medium text-zinc-900 dark:text-zinc-100'
                             : undefined
                         }
@@ -366,9 +375,7 @@ export default function Personal() {
             >
               KAIST
             </a>
-            , majoring in{' '}
-            <strong className={emphasis}>Mathematical Sciences</strong> and{' '}
-            <strong className={emphasis}>Human–AI Interaction</strong>, a
+            , majoring in Mathematical Sciences and Human–AI Interaction, a
             self-designed major through the{' '}
             <a
               href="https://sts.kaist.ac.kr/en/"
@@ -424,22 +431,35 @@ export default function Personal() {
             >
               Johan Chu
             </a>
-            .
+            . I use computational methods to build AI that augments people,
+            preserves human agency, and enhances their judgment and capability
+            across human–AI collaboration, the future of work, and democratic
+            decision-making. I pursue this through two connected threads:
           </p>
-          <p>
-            My research goal is to build AI that augments human capabilities in
-            human–AI collaboration, the future of work, and democratic
-            decision-making. I model plural, dynamic human perspectives
-            <Cite id="pub-voter-trajectories-2026" />
-            <Cite id="pub-let-them-speak-2026" />, study how human and AI teams
-            share distributed information and decide together
-            <Cite id="pub-teamgym-2026" />
-            <Cite id="pub-tides-2026" />
-            <Cite id="pub-nemo-2026" />, and build interactive tools that
-            support human creativity and agency across modalities
-            <Cite id="pub-dramaforge-2025" />
-            <Cite id="pub-gaze2prompt-2025" />.
-          </p>
+          <ul className="list-disc space-y-2.5 pl-5">
+            <li>
+              <strong className={emphasis}>
+                Collective intelligence in human–AI teams.
+              </strong>{' '}
+              I study how groups of people and AI agents share distributed
+              information and coordinate decisions, combining longitudinal team
+              data
+              <Cite id="pub-tides-2026" />, reinforcement learning
+              <Cite id="pub-teamgym-2026" />, and human-grounded monitoring
+              <Cite id="pub-nemo-2026" />.
+            </li>
+            <li>
+              <strong className={emphasis}>
+                Modeling <em className="italic">plural</em> and{' '}
+                <em className="italic">dynamic</em> users.
+              </strong>{' '}
+              I evaluate how faithfully LLMs track shifting public opinion over
+              time
+              <Cite id="pub-voter-trajectories-2026" /> and simulate people whom
+              policies often leave behind
+              <Cite id="pub-let-them-speak-2026" />.
+            </li>
+          </ul>
           <p>
             Outside of research, I secretly pursue theater and stand-up comedy.
             Check out my{' '}
