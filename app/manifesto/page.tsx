@@ -86,8 +86,8 @@ export default function ResearchManifestoPage() {
           publications
         </Link>{' '}
         and{' '}
-        <Link href="/#research-experience" className={textLink}>
-          research experience
+        <Link href="/cv" className={textLink}>
+          CV
         </Link>
         .
       </p>

@@ -7,10 +7,8 @@ import { Spotlight } from '@/components/ui/spotlight'
 import { ObfuscatedEmailLink } from '@/components/ObfuscatedEmailLink'
 import {
   INDUSTRY_EXPERIENCE,
-  PROJECTS,
+  ONGOING_PROJECTS,
   PUBLICATIONS,
-  RESEARCH_COLLABORATIONS,
-  RESEARCH_EXPERIENCE,
 } from './data'
 
 const LINKS = {
@@ -65,37 +63,6 @@ function Section({
       </div>
       {children}
     </motion.section>
-  )
-}
-
-function InstitutionLogos({
-  logos,
-}: {
-  logos?: { label: string; domain: string; src?: string }[]
-}) {
-  if (!logos?.length) return null
-
-  return (
-    <div className="flex w-16 shrink-0 flex-col gap-2 sm:w-20">
-      {logos.map((logo) => (
-        <div
-          key={`${logo.domain}-${logo.label}`}
-          title={logo.label}
-          className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2.5 shadow-sm ring-1 ring-zinc-200/70 sm:h-20 sm:w-20 dark:bg-zinc-900 dark:ring-zinc-700/70"
-        >
-          <Image
-            src={
-              logo.src ||
-              `https://www.google.com/s2/favicons?domain=${logo.domain}&sz=128`
-            }
-            alt={`${logo.label} logo`}
-            width={60}
-            height={60}
-            className="h-12 w-12 object-contain sm:h-[60px] sm:w-[60px]"
-          />
-        </div>
-      ))}
-    </div>
   )
 }
 
@@ -295,58 +262,49 @@ function Publications() {
   )
 }
 
-function SelectedProjects() {
-  const selectedProjects = PROJECTS.filter((project) => project.selected)
-
+function OngoingWork() {
   return (
-    <Section
-      id="selected-projects"
-      title="Selected Projects"
-      action={
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-1 text-sm text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-        >
-          View all projects <span aria-hidden="true">→</span>
-        </Link>
-      }
-    >
-      <ul className="grid gap-4 md:grid-cols-3">
-        {selectedProjects.map((project) => (
-          <motion.li
+    <Section id="ongoing-work" title="Ongoing Work">
+      <div className="space-y-3">
+        {ONGOING_PROJECTS.map((project) => (
+          <motion.article
             key={project.id}
             variants={VARIANTS_SECTION}
             transition={TRANSITION_SECTION}
-            whileHover={{ y: -3 }}
-            className="group overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:bg-zinc-950 dark:ring-zinc-800/70"
+            whileHover={{ y: -2 }}
+            className="group relative overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:bg-zinc-950 dark:ring-zinc-800/70"
           >
-            <Link href={`/projects/${project.id}`} className="block h-full">
-              <div className="relative aspect-[16/9] overflow-hidden bg-white dark:bg-white">
-                <Image
-                  src={project.image || '/next.svg'}
-                  alt={project.imageAlt || project.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 360px"
-                  className="object-contain"
-                />
-              </div>
-              <div className="p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="leading-snug font-medium text-zinc-900 dark:text-zinc-100">
-                    {project.name}
-                  </h3>
-                  <span className="shrink-0 text-xs text-zinc-400 tabular-nums">
-                    {project.year}
-                  </span>
+            <Spotlight
+              size={180}
+              className="from-zinc-100 via-zinc-100/70 to-transparent dark:from-zinc-800 dark:via-zinc-900 dark:to-transparent"
+            />
+            <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+              {project.image && (
+                <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-zinc-200/70 sm:w-52 dark:ring-zinc-800">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt || project.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 208px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
                 </div>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {project.description}
+              )}
+              <div className="min-w-0 flex-1">
+                <h3 className="leading-snug font-medium text-zinc-900 dark:text-zinc-100">
+                  {project.title}
+                </h3>
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                  {project.subtitle}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {project.summary}
                 </p>
               </div>
-            </Link>
-          </motion.li>
+            </div>
+          </motion.article>
         ))}
-      </ul>
+      </div>
     </Section>
   )
 }
@@ -476,137 +434,7 @@ export default function Personal() {
 
       <Publications />
 
-      <Section id="research-experience" title="Research Experience">
-        <ol className="space-y-2">
-          {RESEARCH_EXPERIENCE.map((experience) => (
-            <motion.li
-              key={experience.id}
-              variants={VARIANTS_SECTION}
-              transition={TRANSITION_SECTION}
-              whileHover={{ y: -2 }}
-              className="relative overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:bg-zinc-950 dark:ring-zinc-800/70"
-            >
-              <Spotlight
-                size={180}
-                className="from-zinc-100 via-zinc-100/70 to-transparent dark:from-zinc-800 dark:via-zinc-900 dark:to-transparent"
-              />
-              <div className="relative z-10 flex items-start gap-4">
-                <InstitutionLogos logos={experience.logos} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-                    <div className="min-w-0">
-                      <h3 className="font-medium text-zinc-900 dark:text-zinc-100">
-                        {experience.link ? (
-                          <a
-                            href={experience.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="transition-colors hover:text-zinc-600 dark:hover:text-zinc-300"
-                          >
-                            {experience.institution} ↗
-                          </a>
-                        ) : (
-                          experience.institution
-                        )}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
-                        {experience.role}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-sm text-zinc-400 tabular-nums">
-                      {experience.period}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                    {experience.mentors && experience.mentors.length > 0 && (
-                      <>
-                        Mentor{experience.mentors.length > 1 ? 's' : ''}:{' '}
-                        {experience.mentors.map((mentor, index) => (
-                          <span key={`${experience.id}-${mentor.name}`}>
-                            {mentor.link ? (
-                              <a
-                                href={mentor.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={textLink}
-                              >
-                                {mentor.name}
-                              </a>
-                            ) : (
-                              mentor.name
-                            )}
-                            {index < experience.mentors!.length - 1 ? ', ' : ''}
-                          </span>
-                        ))}
-                        <span className="mx-1.5 text-zinc-300 dark:text-zinc-700">
-                          |
-                        </span>
-                      </>
-                    )}
-                    Advisor:{' '}
-                    {experience.advisor.link ? (
-                      <a
-                        href={experience.advisor.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={textLink}
-                      >
-                        Prof. {experience.advisor.name}
-                      </a>
-                    ) : (
-                      <>Prof. {experience.advisor.name}</>
-                    )}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {experience.summary}
-                  </p>
-                </div>
-              </div>
-            </motion.li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section id="research-collaborations" title="Research Collaborations">
-        <div className="space-y-2">
-          {RESEARCH_COLLABORATIONS.map((collaboration) => (
-            <motion.article
-              key={collaboration.id}
-              variants={VARIANTS_SECTION}
-              transition={TRANSITION_SECTION}
-              whileHover={{ y: -2 }}
-              className="relative overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:bg-zinc-950 dark:ring-zinc-800/70"
-            >
-              <Spotlight
-                size={180}
-                className="from-zinc-100 via-zinc-100/70 to-transparent dark:from-zinc-800 dark:via-zinc-900 dark:to-transparent"
-              />
-              <div className="relative z-10 flex items-start gap-4">
-                <InstitutionLogos logos={collaboration.logos} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                    <h3 className="leading-snug font-medium text-zinc-900 dark:text-zinc-100">
-                      {collaboration.title}
-                    </h3>
-                    {collaboration.period && (
-                      <span className="shrink-0 text-sm text-zinc-400 tabular-nums">
-                        {collaboration.period}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                    {collaboration.affiliation} · With{' '}
-                    {collaboration.collaborators.join(', ')}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {collaboration.summary}
-                  </p>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </Section>
+      <OngoingWork />
 
       <Section id="work-experience" title="Work Experience">
         <ol className="space-y-2">
@@ -657,8 +485,6 @@ export default function Personal() {
           ))}
         </ol>
       </Section>
-
-      <SelectedProjects />
 
       <Section id="contact" title="Connect">
         <p className="text-zinc-600 dark:text-zinc-400">

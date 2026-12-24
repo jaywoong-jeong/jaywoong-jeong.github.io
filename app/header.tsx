@@ -9,7 +9,7 @@ import { SOCIAL_LINKS } from './data'
 const professionalLinks = [
   { label: 'Home', href: '/' },
   { label: 'Publications', href: '/publications' },
-  { label: 'Experience', href: '/#research-experience' },
+  { label: 'Experience', href: '/#work-experience' },
   { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
 ]

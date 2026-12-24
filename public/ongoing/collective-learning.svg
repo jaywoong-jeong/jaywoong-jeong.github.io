@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <!-- Minimalist sage-green human teammate icon -->
+    <g id="human">
+      <circle cx="0" cy="-24" r="22" fill="#5e7c68" stroke="#27272a" stroke-width="3.2" />
+      <path d="M -38 30 C -38 4, -22 -4, 0 -4 C 22 -4, 38 4, 38 30 Z" fill="#5e7c68" stroke="#27272a" stroke-width="3.2" stroke-linejoin="round" />
+    </g>
+
+    <!-- Minimalist dusty-plum personal AI copilot icon -->
+    <g id="ai-copilot">
+      <!-- Antenna -->
+      <line x1="0" y1="-19" x2="0" y2="-30" stroke="#3b2634" stroke-width="2.8" stroke-linecap="round" />
+      <circle cx="0" cy="-34" r="4.5" fill="#b492a8" stroke="#3b2634" stroke-width="2.6" />
+      <!-- Side ears -->
+      <rect x="-30" y="-8" width="6" height="16" rx="3" fill="#9c788f" stroke="#3b2634" stroke-width="2.4" />
+      <rect x="24" y="-8" width="6" height="16" rx="3" fill="#9c788f" stroke="#3b2634" stroke-width="2.4" />
+      <!-- Head -->
+      <rect x="-24" y="-19" width="48" height="38" rx="9" fill="#b492a8" stroke="#3b2634" stroke-width="2.8" />
+      <!-- Eyes & subtle smile -->
+      <circle cx="-9" cy="-3" r="3" fill="#3b2634" />
+      <circle cx="9" cy="-3" r="3" fill="#3b2634" />
+      <path d="M -7 7 Q 0 13 7 7" stroke="#3b2634" stroke-width="2.4" stroke-linecap="round" fill="none" />
+    </g>
+
+    <!-- 3-dot personal AI link -->
+    <g id="dots">
+      <circle cx="-12" cy="0" r="2.6" fill="#3b2634" />
+      <circle cx="0" cy="0" r="2.6" fill="#3b2634" />
+      <circle cx="12" cy="0" r="2.6" fill="#3b2634" />
+    </g>
+  </defs>
+
+  <!-- Pure white 16:9 canvas -->
+  <rect width="960" height="540" fill="#ffffff" />
+
+  <!-- Subtle rounded team container -->
+  <rect x="132" y="44" width="696" height="452" rx="30" fill="#f7f6f8" stroke="#d4d4d8" stroke-width="2.2" />
+
+  <!-- Central shared document card -->
+  <rect x="414" y="196" width="132" height="148" rx="18" fill="#ffffff" stroke="#d4d4d8" stroke-width="2.2" />
+  <g transform="translate(480, 270)">
+    <path d="M -32 -46 L 14 -46 L 32 -28 L 32 46 L -32 46 Z" fill="#e6efe6" stroke="#2f4338" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M 14 -46 L 14 -28 L 32 -28" fill="#c7d8cb" stroke="#2f4338" stroke-width="2.6" stroke-linejoin="round" />
+    <line x1="-18" y1="-12" x2="18" y2="-12" stroke="#2f4338" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="-18" y1="2" x2="18" y2="2" stroke="#2f4338" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="-18" y1="16" x2="18" y2="16" stroke="#2f4338" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="-18" y1="30" x2="4" y2="30" stroke="#2f4338" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+
+  <!-- Team communication arrows (horizontal & vertical) -->
+  <!-- Top horizontal -->
+  <g stroke="#27272a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="402" y1="148" x2="558" y2="148" />
+    <polyline points="414,138 402,148 414,158" />
+    <polyline points="546,138 558,148 546,158" />
+  </g>
+  <!-- Bottom horizontal -->
+  <g stroke="#27272a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="402" y1="406" x2="558" y2="406" />
+    <polyline points="414,396 402,406 414,416" />
+    <polyline points="546,396 558,406 546,416" />
+  </g>
+  <!-- Left vertical -->
+  <g stroke="#27272a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="340" y1="204" x2="340" y2="338" />
+    <polyline points="330,216 340,204 350,216" />
+    <polyline points="330,326 340,338 350,326" />
+  </g>
+  <!-- Right vertical -->
+  <g stroke="#27272a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="620" y1="204" x2="620" y2="338" />
+    <polyline points="610,216 620,204 630,216" />
+    <polyline points="610,326 620,338 630,326" />
+  </g>
+
+  <!-- 4 Human teammates -->
+  <use href="#human" x="340" y="148" />
+  <use href="#human" x="620" y="148" />
+  <use href="#human" x="340" y="406" />
+  <use href="#human" x="620" y="406" />
+
+  <!-- All 4 Personal AI copilots + dotted links -->
+  <use href="#ai-copilot" x="218" y="150" />
+  <use href="#dots" x="275" y="152" />
+
+  <use href="#ai-copilot" x="742" y="150" />
+  <use href="#dots" x="685" y="152" />
+
+  <use href="#ai-copilot" x="218" y="408" />
+  <use href="#dots" x="275" y="410" />
+
+  <use href="#ai-copilot" x="742" y="408" />
+  <use href="#dots" x="685" y="410" />
+</svg>

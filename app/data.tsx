@@ -112,6 +112,15 @@ export type ResearchCollaboration = {
   }[]
 }
 
+export type OngoingProject = {
+  id: string
+  title: string
+  subtitle: string
+  summary: string
+  image?: string
+  imageAlt?: string
+}
+
 export type LeadershipActivity = {
   id: string
   organization: string
@@ -562,6 +571,40 @@ export const RESEARCH_COLLABORATIONS: ResearchCollaboration[] = [
     summary:
       'Map eye-tracking data to web elements to support screen-reader navigation.',
     logos: [{ label: 'University of Utah', domain: 'cs.utah.edu' }],
+  },
+]
+
+export const ONGOING_PROJECTS: OngoingProject[] = [
+  {
+    id: 'ongoing-collective-learning-reliance',
+    title: 'Collective Human–AI Learning and Reliance',
+    subtitle: 'Future of Work · Personal AI in Teams',
+    summary:
+      'Studies how teams perform, learn, and calibrate reliance when each member works with a personal AI—examining collective intelligence, skill retention after AI withdrawal, and spillover effects across teammates.',
+    image: '/ongoing/collective-learning.svg',
+    imageAlt:
+      'Illustration of teammates with personal AI companions connected around a shared decision network',
+  },
+  {
+    id: 'ongoing-gaze-aware-web-access',
+    title: 'Gaze-Aware Web Access',
+    subtitle:
+      'University of Utah & Carnegie Mellon University · With Yue Jiang, Jeffrey P. Bigham',
+    summary:
+      'Uses sighted eye-tracking signals to translate visual salience into agency-preserving web navigation support for blind and low-vision screen-reader users.',
+    image: '/ongoing/gaze-web-access.jpg',
+    imageAlt:
+      'Illustration of a webpage gaze scanpath transforming into structured audio waves and navigable blocks',
+  },
+  {
+    id: 'ongoing-civic-sensemaking',
+    title: 'Civic Sensemaking',
+    subtitle: 'Public Deliberation · Civic Dialogues',
+    summary:
+      'Maps perspectives and blind spots across civic dialogues and studies how AI can faithfully represent diverse citizens in public deliberation.',
+    image: '/ongoing/civic-sensemaking.jpg',
+    imageAlt:
+      'Illustration of a civic perspective contour map with a lens highlighting overlooked voices',
   },
 ]
 
